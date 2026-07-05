@@ -1,0 +1,277 @@
+============================================================
+PETUNJUK MENJALANKAN SOURCE CODE
+AI LAPTOP RECOMMENDATION SYSTEM
+============================================================
+
+
+============================================================
+SPESIFIKASI PROJECT
+============================================================
+
+Bahasa Pemrograman
+- Python 3.12.10
+
+Framework
+- Flask
+
+Machine Learning
+- Scikit-Learn (K-Nearest Neighbor)
+
+Frontend
+- HTML
+- CSS
+- JavaScript
+
+IDE yang disarankan
+- Visual Studio Code
+
+============================================================
+SUMBER DATASET
+============================================================
+
+Dataset yang digunakan berasal dari Kaggle.
+
+Link Dataset:
+
+https://www.kaggle.com/datasets/muhammetvarl/laptop-price
+
+Dataset tersebut kemudian dilakukan proses preprocessing sebelum digunakan untuk melatih model Machine Learning.
+
+============================================================
+PERSIAPAN
+============================================================
+
+1. Install Python 3.12.10
+
+Download:
+
+https://www.python.org/downloads/release/python-31210/
+
+Saat proses instalasi, pastikan opsi berikut dicentang:
+
+✓ Add Python to PATH
+
+Hal ini bertujuan agar Python dapat dijalankan melalui Terminal atau Command Prompt.
+
+------------------------------------------------------------
+
+2. Install Visual Studio Code
+
+Download:
+
+https://code.visualstudio.com/
+
+------------------------------------------------------------
+
+3. Install Python Extension
+
+Buka Visual Studio Code.
+
+Masuk ke menu Extensions (Ctrl + Shift + X).
+
+Cari:
+
+Python
+
+Kemudian install extension Python dari Microsoft.
+
+============================================================
+MEMBUKA PROJECT
+============================================================
+
+1. Download source code dari repository GitHub.
+
+2. Extract file ZIP.
+
+3. Buka folder project menggunakan Visual Studio Code.
+
+Pastikan seluruh folder dan file masih lengkap, terutama:
+
+- dataset
+- model
+- recommendation
+- static
+- templates
+- training
+- app.py
+
+============================================================
+INSTALL LIBRARY
+============================================================
+
+Buka Terminal pada Visual Studio Code.
+
+Menu:
+
+Terminal
+↓
+
+New Terminal (ku saranin pake command prompt jangan powershell biar ga error)
+
+Kemudian jalankan perintah berikut satu per satu.
+
+pip install flask
+
+pip install pandas
+
+pip install numpy
+
+pip install scikit-learn
+
+pip install joblib
+
+Tunggu hingga seluruh proses instalasi selesai.
+
+============================================================
+MENJALANKAN PROJECT
+============================================================
+
+Setelah seluruh library berhasil diinstall, jalankan:
+
+python app.py
+
+Apabila berhasil, terminal akan menampilkan alamat localhost.
+
+Contohnya:
+
+Running on http://127.0.0.1:5000
+
+Alamat tersebut dapat berbeda pada setiap komputer.
+
+Silakan buka alamat localhost yang muncul pada terminal menggunakan browser.
+
+============================================================
+MENJALANKAN WEBSITE
+============================================================
+
+1. Buka browser.
+
+2. Masukkan alamat localhost yang muncul pada terminal.
+
+3. Website akan terbuka.
+
+4. Isi seluruh form yang tersedia.
+
+5. Klik tombol rekomendasi.
+
+6. Tunggu hingga sistem menampilkan hasil rekomendasi laptop.
+
+============================================================
+PENJELASAN FOLDER
+============================================================
+
+dataset/
+
+Berisi dataset laptop yang digunakan pada project.
+
+------------------------------------------------------------
+
+training/
+
+Digunakan untuk proses preprocessing dataset dan training model.
+
+Folder ini tidak perlu dijalankan kembali karena model sudah tersedia.
+
+------------------------------------------------------------
+
+model/
+
+Berisi model Machine Learning yang telah selesai dilatih.
+
+Isi folder ini jangan dihapus.
+
+------------------------------------------------------------
+
+recommendation/
+
+Berisi logika utama sistem rekomendasi laptop.
+
+------------------------------------------------------------
+
+templates/
+
+Berisi halaman HTML.
+
+------------------------------------------------------------
+
+static/
+
+Berisi file CSS, JavaScript, dan gambar.
+
+============================================================
+JIKA TERJADI ERROR
+============================================================
+
+1. ModuleNotFoundError
+
+Contoh:
+
+No module named 'flask'
+
+Penyebab:
+
+Library belum terinstall.
+
+Solusi:
+
+Install library yang diminta.
+
+Contoh:
+
+pip install flask
+
+Jika yang diminta pandas maka install pandas.
+
+Jika yang diminta scikit-learn maka install scikit-learn.
+
+------------------------------------------------------------
+
+2. 'python' is not recognized...
+
+Penyebab:
+
+Python belum terinstall dengan benar atau PATH belum ditambahkan.
+
+Solusi:
+
+Install ulang Python 3.12.10 dan pastikan mencentang:
+
+✓ Add Python to PATH
+
+------------------------------------------------------------
+
+3. Website tidak dapat dibuka.
+
+Pastikan:
+
+- app.py masih berjalan.
+- Terminal tidak ditutup.
+- Alamat localhost yang dibuka sesuai dengan yang muncul pada terminal.
+
+------------------------------------------------------------
+
+4. Port sedang digunakan.
+
+Tutup program Flask yang masih berjalan, kemudian jalankan kembali:
+
+python app.py
+
+============================================================
+SARAN
+============================================================
+
+- Jangan menghapus folder "model".
+
+- Jangan menghapus folder "dataset".
+
+- Tidak perlu menjalankan file pada folder "training".
+
+- Jalankan project hanya melalui:
+
+python app.py
+
+- Jika muncul error yang belum diketahui, salin (copy) seluruh isi error pada terminal kemudian cari solusinya melalui Google atau tanyakan ke ChatGPT dengan menyertakan pesan error tersebut.
+
+============================================================
+SELESAI
+============================================================

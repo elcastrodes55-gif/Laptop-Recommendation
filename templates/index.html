@@ -1,0 +1,233 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AI Laptop Recommendation</title>
+
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+
+<body>
+
+    <!-- Theme Toggle -->
+    <button class="theme-toggle" aria-label="Toggle theme">
+        <span class="theme-toggle-knob">🌙</span>
+    </button>
+
+
+    <!-- ========================= -->
+    <!-- HERO -->
+    <!-- ========================= -->
+
+    <header class="hero">
+
+        <div class="hero-content">
+
+            <h1>AI Laptop Recommendation</h1>
+
+            <p>
+                Temukan laptop terbaik sesuai kebutuhan Anda
+                menggunakan Artificial Intelligence.
+            </p>
+
+        </div>
+
+        <!-- Watermark -->
+        <span class="watermark">enfanthumain</span>
+
+    </header>
+
+
+    <!-- ========================= -->
+    <!-- MAIN -->
+    <!-- ========================= -->
+
+    <main>
+
+        <!-- ========================= -->
+        <!-- FORM -->
+        <!-- ========================= -->
+
+        <section class="recommendation-section">
+
+            <div class="container">
+
+                <h2>Temukan Laptop Terbaik</h2>
+
+                <form action="/recommend" method="POST">
+
+                    <div class="form-group">
+
+                        <label>Kebutuhan</label>
+
+                        <select name="usage">
+
+                            <option>Kuliah</option>
+                            <option>Programming</option>
+                            <option>Gaming</option>
+                            <option>Editing</option>
+                            <option>Office</option>
+
+                        </select>
+
+                    </div>
+
+                    <div class="form-group">
+
+                        <label>Brand</label>
+
+                        <select name="brand">
+
+                            {% for brand in brands %}
+
+                            <option value="{{ brand }}">{{ brand }}</option>
+
+                            {% endfor %}
+
+                        </select>
+
+                    </div>
+
+                    <div class="form-group">
+
+                        <label>RAM</label>
+
+                        <select name="ram">
+
+                            <option value="8">8 GB</option>
+                            <option value="16">16 GB</option>
+                            <option value="32">32 GB</option>
+                            <option value="64">64 GB</option>
+
+                        </select>
+
+                    </div>
+
+                    <div class="form-group">
+
+                        <label>Storage</label>
+
+                        <select name="storage">
+
+                            <option value="256">256 GB</option>
+                            <option value="512">512 GB</option>
+                            <option value="1024">1 TB</option>
+                            <option value="2048">2 TB</option>
+
+                        </select>
+
+                    </div>
+
+                    <div class="form-group">
+
+                        <label>Operating System</label>
+
+                        <select name="os">
+
+                            {% for os in operating_systems %}
+
+                            <option value="{{ os }}">{{ os }}</option>
+
+                            {% endfor %}
+
+                        </select>
+
+                    </div>
+
+                    <button type="submit" class="btn-search">
+
+                        Cari Laptop
+
+                    </button>
+
+                </form>
+
+            </div>
+
+        </section>
+
+
+        <!-- ========================= -->
+        <!-- RESULT -->
+        <!-- ========================= -->
+
+        {% if recommendations %}
+
+        <section class="result-section">
+
+            <div class="container">
+
+                <h2>Hasil Rekomendasi</h2>
+
+                <div class="result-grid">
+
+                    {% for laptop in recommendations %}
+
+                    <article class="laptop-card">
+
+                        <div class="match-score">
+
+                            {{ laptop.Match }}%
+
+                        </div>
+
+                        <h3>
+
+                            {{ laptop.Product }}
+
+                        </h3>
+
+                        <div class="spec-list">
+
+                            <p><strong>Brand</strong> : {{ laptop.Company }}</p>
+
+                            <p><strong>Tipe</strong> : {{ laptop.TypeName }}</p>
+
+                            <p><strong>CPU</strong> : {{ laptop.Cpu }}</p>
+
+                            <p><strong>GPU</strong> : {{ laptop.Gpu }}</p>
+
+                            <p><strong>RAM</strong> : {{ laptop.Ram }} GB</p>
+
+                            <p><strong>Storage</strong> : {{ laptop.Memory }}</p>
+
+                            <p><strong>Screen Size</strong> : {{ laptop.Inches }}"</p>
+
+                            <p><strong>Resolution</strong> : {{ laptop.ScreenResolution }}</p>
+
+                            <p><strong>Operating System</strong> : {{ laptop.OpSys }}</p>
+
+                            <p><strong>Weight</strong> : {{ laptop.Weight }} kg</p>
+
+                        </div>
+
+                        <a
+                            class="price-button"
+                            target="_blank"
+                            href="https://www.google.com/search?q={{ laptop.Company }} {{ laptop.Product }} harga">
+
+                            Cari Harga di Marketplace
+
+                        </a>
+
+                    </article>
+
+                    {% endfor %}
+
+                </div>
+
+            </div>
+
+        </section>
+
+        {% endif %}
+
+    </main>
+
+    <script src="{{ url_for('static', filename='js/script.js') }}"></script>
+
+</body>
+
+</html>

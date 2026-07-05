@@ -1,0 +1,312 @@
+==========================================================
+MATERI PRESENTASI
+AI LAPTOP RECOMMENDATION SYSTEM
+==========================================================
+
+File ini dibuat sebagai panduan presentasi.
+
+Tidak perlu dihafal kata per kata, cukup dipahami alurnya.
+
+==========================================================
+URUTAN PRESENTASI
+==========================================================
+
+1. Pembukaan
+
+Contoh:
+
+"Selamat pagi/siang Bapak/Ibu dosen.
+
+Perkenalkan kami dari kelompok ...
+
+Pada kesempatan kali ini kami akan mempresentasikan project AI Laptop Recommendation System."
+
+----------------------------------------------------------
+
+2. Latar Belakang
+
+Jelaskan kenapa project ini dibuat.
+
+Contoh:
+
+"Masih banyak orang yang bingung memilih laptop sesuai kebutuhan dan budget. Karena itu kami membuat sistem rekomendasi laptop agar pengguna mendapatkan rekomendasi yang lebih sesuai."
+
+Jangan terlalu panjang.
+
+Sekitar 30-60 detik saja.
+
+----------------------------------------------------------
+
+3. Tujuan Project
+
+Contoh:
+
+"Tujuan project ini adalah membantu pengguna menentukan laptop yang sesuai berdasarkan budget dan kebutuhan menggunakan Machine Learning."
+
+==========================================================
+JELASKAN ALUR PROGRAM
+==========================================================
+
+Jelaskan dengan urutan berikut.
+
+User
+
+↓
+
+Mengisi form pada website
+
+↓
+
+Data dikirim ke Flask
+
+↓
+
+Flask memanggil recommend.py
+
+↓
+
+Input diproses menggunakan preprocessor
+
+↓
+
+Model KNN mencari laptop yang paling mirip
+
+↓
+
+Data laptop diambil
+
+↓
+
+Hasil dikirim kembali ke website
+
+↓
+
+Laptop ditampilkan kepada pengguna
+
+Kalau sudah hafal alur ini, kalian akan lebih mudah menjawab pertanyaan dosen.
+
+==========================================================
+JELASKAN STRUKTUR PROJECT
+==========================================================
+
+dataset/
+
+Berisi data laptop yang digunakan.
+
+----------------------------------------------------------
+
+training/
+
+Digunakan saat proses preprocessing dan training model.
+
+----------------------------------------------------------
+
+model/
+
+Berisi model yang sudah selesai dilatih.
+
+Tidak perlu training lagi saat program dijalankan.
+
+----------------------------------------------------------
+
+recommendation/
+
+Berisi logika utama sistem rekomendasi.
+
+----------------------------------------------------------
+
+templates/
+
+Berisi halaman HTML.
+
+----------------------------------------------------------
+
+static/
+
+Berisi CSS, JavaScript dan gambar.
+
+==========================================================
+JELASKAN CARA KERJA PROGRAM
+==========================================================
+
+1. User memilih budget.
+
+2. User memilih kebutuhan.
+
+3. Menekan tombol rekomendasi.
+
+4. Flask menerima input.
+
+5. Input diproses oleh preprocessor.
+
+6. Model KNN mencari laptop yang paling sesuai.
+
+7. Website menampilkan hasil rekomendasi.
+
+==========================================================
+SAAT DEMO
+==========================================================
+
+Lakukan dengan santai.
+
+1. Jalankan app.py.
+
+2. Buka localhost.
+
+3. Isi budget.
+
+4. Pilih kebutuhan.
+
+5. Klik tombol rekomendasi.
+
+6. Jelaskan hasil yang muncul.
+
+Jangan terburu-buru.
+
+==========================================================
+JIKA DOSEN BERTANYA
+==========================================================
+
+Q : Kenapa memilih KNN?
+
+Jawaban:
+
+"Kami memilih KNN karena algoritma ini sederhana, mudah diimplementasikan, dan cocok untuk mencari data laptop yang memiliki spesifikasi paling mirip dengan kebutuhan pengguna."
+
+----------------------------------------------------------
+
+Q : Kenapa menggunakan Flask?
+
+Jawaban:
+
+"Flask digunakan sebagai backend untuk menghubungkan website dengan model Machine Learning."
+
+----------------------------------------------------------
+
+Q : Kenapa perlu preprocessing?
+
+Jawaban:
+
+"Karena data seperti merk, processor, atau GPU masih berbentuk teks sehingga perlu diubah agar dapat diproses oleh model Machine Learning."
+
+----------------------------------------------------------
+
+Q : Apa fungsi dataset?
+
+Jawaban:
+
+"Dataset digunakan sebagai sumber data laptop yang nantinya akan dicari berdasarkan kemiripan dengan kebutuhan pengguna."
+
+----------------------------------------------------------
+
+Q : Apa fungsi knn_model.pkl?
+
+Jawaban:
+
+"Berisi model KNN yang sudah selesai dilatih sehingga tidak perlu melakukan training setiap program dijalankan."
+
+----------------------------------------------------------
+
+Q : Apa fungsi preprocessor.pkl?
+
+Jawaban:
+
+"Berisi proses preprocessing yang sama seperti saat model dilatih sehingga input dari pengguna bisa diproses dengan benar."
+
+----------------------------------------------------------
+
+Q : Kenapa model disimpan menjadi file .pkl?
+
+Jawaban:
+
+"Agar model yang sudah selesai dilatih bisa langsung digunakan tanpa perlu training ulang setiap kali program dijalankan."
+
+----------------------------------------------------------
+
+Q : Kenapa menggunakan Python?
+
+Jawaban:
+
+"Karena Python memiliki banyak library Machine Learning seperti scikit-learn sehingga proses pengembangan menjadi lebih mudah."
+
+----------------------------------------------------------
+
+Q : Kenapa menggunakan HTML, CSS dan JavaScript?
+
+Jawaban:
+
+"Karena ketiga teknologi tersebut digunakan untuk membuat tampilan website yang dapat digunakan oleh pengguna."
+
+==========================================================
+JIKA DOSEN BERTANYA HAL YANG TIDAK TAHU
+==========================================================
+
+Jangan langsung menjawab asal.
+
+Lebih baik jawab seperti ini:
+
+"Menurut pemahaman kami..."
+
+atau
+
+"Setahu kami..."
+
+atau
+
+"Kalau tidak salah..."
+
+Lebih baik jujur daripada memberikan jawaban yang salah.
+
+==========================================================
+PEMBAGIAN PRESENTASI
+==========================================================
+
+Orang 1
+
+- Pembukaan
+- Latar belakang
+- Tujuan project
+
+----------------------------------------------------------
+
+Orang 2
+
+- Menjelaskan alur program
+- Menjelaskan struktur project
+- Menjelaskan Machine Learning yang digunakan
+
+----------------------------------------------------------
+
+Orang 3
+
+- Demo program
+- Menjelaskan hasil rekomendasi
+- Menjawab pertanyaan jika berkaitan dengan penggunaan website
+
+==========================================================
+TIPS PRESENTASI
+==========================================================
+
+- Jangan membaca slide terus-menerus.
+
+- Jelaskan dengan bahasa sendiri.
+
+- Jangan berbicara terlalu cepat.
+
+- Saat demo, jelaskan apa yang sedang dilakukan.
+
+- Jika terjadi error, jangan panik. Jelaskan bahwa kemungkinan ada kesalahan konfigurasi dan coba jalankan kembali.
+
+- Yang paling penting adalah memahami alur program, bukan menghafal semua kode.
+
+==========================================================
+PENUTUP
+==========================================================
+
+Setelah demo selesai, tutup presentasi dengan:
+
+"Demikian presentasi dari kelompok kami. Terima kasih atas perhatian Bapak/Ibu dosen. Apabila ada pertanyaan kami siap menjawab."
+
+==========================================================
+SELESAI
+==========================================================

@@ -1,0 +1,145 @@
+/* =============================================
+   AI LAPTOP RECOMMENDATION — script.js
+   ============================================= */
+
+document.addEventListener('DOMContentLoaded', () => {
+
+  /* ========================= */
+  /* HERO: style "AI" in H1   */
+  /* ========================= */
+
+  const heroH1 = document.querySelector('.hero-content h1');
+  if (heroH1) {
+    heroH1.innerHTML = heroH1.textContent.replace(
+      /^AI/,
+      '<span>AI</span>'
+    );
+  }
+
+  /* ========================= */
+  /* HERO: scroll hint         */
+  /* ========================= */
+
+  const hero = document.querySelector('.hero');
+  if (hero) {
+    const hint = document.createElement('div');
+    hint.className = 'hero-scroll-hint';
+    hint.textContent = 'Scroll';
+    hero.appendChild(hint);
+  }
+
+  /* ========================= */
+  /* FORM: loading state       */
+  /* ========================= */
+
+  const form = document.querySelector('form');
+  const btnSearch = document.querySelector('.btn-search');
+
+  if (form && btnSearch) {
+    form.addEventListener('submit', () => {
+      btnSearch.textContent = 'Mencari...';
+      btnSearch.disabled = true;
+      btnSearch.style.opacity = '0.7';
+      btnSearch.style.cursor = 'not-allowed';
+    });
+  }
+
+  /* ========================= */
+  /* CARDS: stagger animation  */
+  /* ========================= */
+
+  const cards = document.querySelectorAll('.laptop-card');
+
+  if (cards.length > 0) {
+    // Set initial hidden state
+    cards.forEach((card, i) => {
+      card.style.opacity = '0';
+      card.style.transform = 'translateY(28px)';
+      card.style.transition = 'opacity 0.5s ease, transform 0.5s ease, border-color 0.25s, box-shadow 0.25s, background 0.25s';
+    });
+
+    // Use IntersectionObserver for scroll-triggered reveal
+    const observer = new IntersectionObserver((entries) => {
+      entries.forEach((entry) => {
+        if (entry.isIntersecting) {
+          const card = entry.target;
+          const index = Array.from(cards).indexOf(card);
+
+          setTimeout(() => {
+            card.style.opacity = '1';
+            card.style.transform = 'translateY(0)';
+          }, index * 80);
+
+          observer.unobserve(card);
+        }
+      });
+    }, {
+      threshold: 0.1,
+      rootMargin: '0px 0px -40px 0px'
+    });
+
+    cards.forEach((card) => observer.observe(card));
+
+    // Scroll results into view if they exist on page load
+    const resultSection = document.querySelector('.result-section');
+    if (resultSection) {
+      setTimeout(() => {
+        resultSection.scrollIntoView({ behavior: 'smooth', block: 'start' });
+      }, 300);
+    }
+  }
+
+  /* ========================= */
+  /* MATCH SCORE: count-up     */
+  /* ========================= */
+
+  const scoreEls = document.querySelectorAll('.match-score');
+
+  scoreEls.forEach((el) => {
+    const raw = el.textContent.trim().replace('%', '');
+    const target = parseInt(raw, 10);
+    if (isNaN(target)) return;
+
+    el.textContent = '0%';
+
+    const scoreObserver = new IntersectionObserver((entries) => {
+      entries.forEach((entry) => {
+        if (!entry.isIntersecting) return;
+
+        let current = 0;
+        const duration = 800;
+        const steps = 40;
+        const increment = target / steps;
+        const interval = duration / steps;
+
+        const timer = setInterval(() => {
+          current += increment;
+          if (current >= target) {
+            current = target;
+            clearInterval(timer);
+          }
+          el.textContent = Math.round(current) + '%';
+        }, interval);
+
+        scoreObserver.unobserve(entry.target);
+      });
+    }, { threshold: 0.5 });
+
+    scoreObserver.observe(el);
+  });
+
+  /* ========================= */
+  /* SELECT: custom highlight  */
+  /* ========================= */
+
+  const selects = document.querySelectorAll('select');
+  selects.forEach((select) => {
+    select.addEventListener('change', () => {
+      select.style.borderColor = 'var(--accent)';
+      setTimeout(() => {
+        select.style.borderColor = '';
+      }, 1200);
+    });
+  });
+
+});
